@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+docs/
+.claude/
+.windsurf/
+.agents/
+skills-lock.json
+.DS_Store
+Thumbs.db
