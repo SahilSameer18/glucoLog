@@ -1,11 +1,16 @@
 // Express app setup (exported separately so tests can import it without starting a server).
 import express from 'express';
+import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import { env } from './config/env.js';
 import authRoutes from './routes/auth.js';
 import readingsRoutes from './routes/readings.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
+
+// Allow the React app to send and receive httpOnly cookies.
+app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
 
 // Parse JSON request bodies.
 app.use(express.json());

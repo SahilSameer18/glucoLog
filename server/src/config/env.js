@@ -7,6 +7,7 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(1, 'JWT_SECRET is required'),
   APP_TIMEZONE: z.string().min(1, 'APP_TIMEZONE is required'),
   PORT: z.coerce.number().int().positive().default(4000),
+  CLIENT_URL: z.string().min(1).default('http://localhost:5173'),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });
 
