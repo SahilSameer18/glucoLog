@@ -5,7 +5,7 @@ import { ReadingForm } from '../components/ReadingForm.jsx';
 import { ReadingList } from '../components/ReadingList.jsx';
 import { readingsApi } from '../api/readingsApi.js';
 import { getErrorMessage } from '../api/axios.js';
-import { getTodayDate } from '../utils/date.js';
+import { getTodayDate, isValidDateStr } from '../utils/date.js';
 
 export function ReadingsPage() {
   const [date, setDate] = useState(getTodayDate());
@@ -18,6 +18,13 @@ export function ReadingsPage() {
   const [deletingId, setDeletingId] = useState(null);
 
   async function refreshReadings(targetDate) {
+    if (!isValidDateStr(targetDate)) {
+      setReadings([]);
+      setLoading(false);
+      setLoadError('Please select a valid date.');
+      return;
+    }
+
     setLoading(true);
     setLoadError('');
 
@@ -25,6 +32,7 @@ export function ReadingsPage() {
       const data = await readingsApi.list(targetDate);
       setReadings(data.readings);
     } catch (err) {
+      setReadings([]);
       setLoadError(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -32,6 +40,10 @@ export function ReadingsPage() {
   }
 
   useEffect(() => {
+    if (!isValidDateStr(date)) {
+      return;
+    }
+
     let active = true;
 
     async function load() {
@@ -39,7 +51,11 @@ export function ReadingsPage() {
         const data = await readingsApi.list(date);
         if (active) setReadings(data.readings);
       } catch (err) {
-        if (active) setLoadError(getErrorMessage(err));
+        if (active) {
+          // Clear stale readings so the previous date's list never stays on screen.
+          setReadings([]);
+          setLoadError(getErrorMessage(err));
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -54,10 +70,16 @@ export function ReadingsPage() {
 
   function handleDateChange(nextDate) {
     setDate(nextDate);
-    setLoading(true);
-    setLoadError('');
+    setReadings([]);
     setFormError('');
     setEditingReading(null);
+    if (!isValidDateStr(nextDate)) {
+      setLoading(false);
+      setLoadError('Please select a valid date.');
+      return;
+    }
+    setLoading(true);
+    setLoadError('');
   }
 
   async function handleSubmit({ slot, value }) {

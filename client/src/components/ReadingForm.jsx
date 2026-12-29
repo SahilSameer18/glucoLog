@@ -1,6 +1,6 @@
 // Form for adding a new reading or editing an existing one.
 import { useState } from 'react';
-import { SLOT_OPTIONS } from '../utils/constants.js';
+import { SlotSelect } from './SlotSelect.jsx';
 
 export function ReadingForm({ editingReading, onSubmit, onCancel, error, submitting }) {
   const [slot, setSlot] = useState(editingReading?.slot || 'FASTING');
@@ -29,18 +29,7 @@ export function ReadingForm({ editingReading, onSubmit, onCancel, error, submitt
           <label htmlFor="reading-slot" className="text-sm font-medium text-[var(--ink)]">
             Time slot
           </label>
-          <select
-            id="reading-slot"
-            value={slot}
-            onChange={(e) => setSlot(e.target.value)}
-            className="w-full rounded-lg bg-[var(--field)] px-3.5 py-2.5 text-base text-[var(--ink)]"
-          >
-            {SLOT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+          <SlotSelect id="reading-slot" value={slot} onChange={setSlot} />
         </div>
 
         <div className="flex flex-col gap-2">

@@ -40,7 +40,7 @@
 
 /* Keep button press response crisp and respect reduced-motion preferences. */
 .press-btn {
-  transition: transform 100ms ease-out, background-color 150ms ease-out;
+  transition: transform 100ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
 }
 
 .press-btn:active {

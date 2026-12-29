@@ -11,7 +11,7 @@ A small full-stack web app where a patient records up to 4 blood glucose reading
 ## Project Structure
 
 ```text
-sweety/
+glucoLog/
   server/
     server.js              # Entry point (starts HTTP server)
     prisma7.config.ts      # Prisma 7 CLI config (DIRECT_URL + seed command)
@@ -46,8 +46,8 @@ sweety/
 ### 1. Clone and install dependencies
 
 ```bash
-git clone <your-repo-url>
-cd sweety
+git clone https://github.com/SahilSameer18/glucoLog.git
+cd glucoLog
 
 cd server && npm install
 cd ../client && npm install

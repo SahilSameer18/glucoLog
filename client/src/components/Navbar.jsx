@@ -45,7 +45,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={handleLogout}
-            className="press-btn rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--field)] cursor-pointer whitespace-nowrap"
+            className="press-btn rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--ink)] hover:text-[var(--surface)] cursor-pointer whitespace-nowrap"
           >
             Log out
           </button>

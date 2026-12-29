@@ -5,7 +5,7 @@ import { ReportCard } from '../components/ReportCard.jsx';
 import { ReportChart } from '../components/ReportChart.jsx';
 import { reportsApi } from '../api/reportsApi.js';
 import { getErrorMessage } from '../api/axios.js';
-import { getTodayDate, formatDisplayDate } from '../utils/date.js';
+import { getTodayDate, formatDisplayDate, isValidDateStr } from '../utils/date.js';
 import { SLOT_LABELS } from '../utils/constants.js';
 
 export function ReportsPage() {
@@ -16,6 +16,10 @@ export function ReportsPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!isValidDateStr(date)) {
+      return;
+    }
+
     let active = true;
 
     async function loadReports() {
@@ -30,6 +34,8 @@ export function ReportsPage() {
         }
       } catch (err) {
         if (active) {
+          // Clear stale reports so the previous date's data never stays on screen.
+          setReports(null);
           setError(getErrorMessage(err));
         }
       } finally {
@@ -48,6 +54,12 @@ export function ReportsPage() {
 
   function handleDateChange(nextDate) {
     setDate(nextDate);
+    setReports(null);
+    if (!isValidDateStr(nextDate)) {
+      setLoading(false);
+      setError('Please select a valid date.');
+      return;
+    }
     setLoading(true);
     setError('');
   }
@@ -64,7 +76,9 @@ export function ReportsPage() {
                 Reports
               </h1>
               <p className="mt-2 text-sm text-[var(--muted)] tabular-nums">
-                Summaries anchored to {formatDisplayDate(date)}
+                {isValidDateStr(date)
+                  ? `Summaries anchored to ${formatDisplayDate(date)}`
+                  : 'Select a date to view summaries'}
               </p>
             </div>
 
