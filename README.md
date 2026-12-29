@@ -107,6 +107,17 @@ cd client
 npm run build
 ```
 
+### 5. Run tests
+
+Unit tests use Node's built-in test runner (`node:test`) and require **no database setup**:
+
+```bash
+cd server
+npm test
+```
+
+Tests cover glucose validation (`39`, `40`, `600`, `601`, `99.5`, missing values), invalid calendar dates (`2026-02-31`), future-date checks, 4/day limit vs duplicate slot, editing on a full day, report ranges (including January rollover, leap-year February, and 1st of month), and stats rounding.
+
 ## Demo Account
 
 After running `npx prisma db seed`:
@@ -145,6 +156,6 @@ All errors are returned as `{ "message": "..." }`.
   - Another user's reading returns `404` (not `403`) to avoid leaking record existence.
   - Daily readings use `orderBy: { slot: 'asc' }`, relying on PostgreSQL enum declaration order.
 - **What I'd improve with more time:**
-  - Add automated `vitest` + `supertest` unit and API tests (using `TEST_DATABASE_URL`) plus GitHub Actions CI.
+  - Add API integration tests with `supertest` against `TEST_DATABASE_URL` and GitHub Actions CI.
   - Add pagination on `GET /api/readings` and a Recharts monthly trend line chart on the Reports page.
   - Add frontend tests with React Testing Library for `ReadingForm`.
