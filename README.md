@@ -6,7 +6,7 @@ A small full-stack web app where a patient records up to 4 blood glucose reading
 
 - **Backend:** Node.js, Express 5, Zod 4, JWT (`httpOnly` cookies via `cookie-parser`), bcrypt, `express-rate-limit`, `cors`
 - **Database:** PostgreSQL (Neon) with Prisma 7 and `@prisma/adapter-pg`
-- **Frontend:** React 19, Vite, React Router, Axios, Tailwind CSS v4
+- **Frontend:** React 19, Vite, React Router, Axios, Recharts, Tailwind CSS v4
 
 ## Project Structure
 
@@ -157,5 +157,4 @@ All errors are returned as `{ "message": "..." }`.
   - Daily readings use `orderBy: { slot: 'asc' }`, relying on PostgreSQL enum declaration order.
 - **What I'd improve with more time:**
   - Add API integration tests with `supertest` against `TEST_DATABASE_URL` and GitHub Actions CI.
-  - Add a Recharts monthly trend line chart on the Reports page.
   - Add frontend tests with React Testing Library for `ReadingForm`.

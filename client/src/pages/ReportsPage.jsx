@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from '../components/Navbar.jsx';
 import { ReportCard } from '../components/ReportCard.jsx';
+import { ReportChart } from '../components/ReportChart.jsx';
 import { reportsApi } from '../api/reportsApi.js';
 import { getErrorMessage } from '../api/axios.js';
 import { getTodayDate, formatDisplayDate } from '../utils/date.js';
@@ -9,6 +10,7 @@ import { SLOT_LABELS } from '../utils/constants.js';
 
 export function ReportsPage() {
   const [date, setDate] = useState(getTodayDate());
+  const [chartRange, setChartRange] = useState('mtd');
   const [reports, setReports] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -103,6 +105,44 @@ export function ReportsPage() {
                   <ReportCard title="Month-to-date" report={reports.mtd} />
                   <ReportCard title="Previous month" report={reports.monthly} />
                 </div>
+
+                <section className="space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h2 className="text-xl font-medium tracking-[-0.015em] text-[var(--ink)]">
+                      Glucose trend
+                    </h2>
+
+                    <div className="inline-flex rounded-lg bg-[var(--surface)] p-1 self-start">
+                      <button
+                        type="button"
+                        onClick={() => setChartRange('mtd')}
+                        className={`press-btn rounded-md px-3 py-1.5 text-sm font-medium cursor-pointer whitespace-nowrap ${
+                          chartRange === 'mtd'
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                            : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        Month-to-date
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setChartRange('monthly')}
+                        className={`press-btn rounded-md px-3 py-1.5 text-sm font-medium cursor-pointer whitespace-nowrap ${
+                          chartRange === 'monthly'
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                            : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        Previous month
+                      </button>
+                    </div>
+                  </div>
+
+                  <ReportChart
+                    readings={reports[chartRange].readings}
+                    title={chartRange === 'mtd' ? 'Month-to-date' : 'Previous month'}
+                  />
+                </section>
 
                 <section className="space-y-4">
                   <h2 className="text-xl font-medium tracking-[-0.015em] text-[var(--ink)]">

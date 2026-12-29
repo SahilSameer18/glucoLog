@@ -19,6 +19,16 @@ export function formatDisplayDate(dateStr) {
   }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+// Format YYYY-MM-DD as "15 Oct" for compact chart axis labels.
+export function formatShortDate(dateStr) {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)));
+}
+
 // Format a report date range cleanly ("15 Oct 2026" or "1 Oct – 15 Oct 2026").
 export function formatDateRange(start, end) {
   if (start === end) {
