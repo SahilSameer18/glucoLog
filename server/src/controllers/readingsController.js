@@ -36,20 +36,36 @@ function duplicateSlotMessage(slot) {
 
 
 export async function listReadings(req, res) {
-  const { date } = readingQuerySchema.parse(req.query);
+  const { date, page, limit } = readingQuerySchema.parse(req.query);
 
   const where = { userId: req.userId };
   if (date) {
     where.date = toDbDate(date);
   }
 
-  // PostgreSQL sorts Slot enums in declaration order (Fasting -> Dinner).
-  const readings = await prisma.reading.findMany({
-    where,
-    orderBy: [{ date: 'desc' }, { slot: 'asc' }],
-  });
+  const skip = (page - 1) * limit;
 
-  return res.json({ readings: readings.map(formatReading) });
+  // Fetch the requested page and total count together.
+  // PostgreSQL sorts Slot enums in declaration order (Fasting -> Dinner).
+  const [readings, total] = await Promise.all([
+    prisma.reading.findMany({
+      where,
+      orderBy: [{ date: 'desc' }, { slot: 'asc' }],
+      skip,
+      take: limit,
+    }),
+    prisma.reading.count({ where }),
+  ]);
+
+  return res.json({
+    readings: readings.map(formatReading),
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  });
 }
 
 

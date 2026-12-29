@@ -26,6 +26,8 @@ export const readingSchema = z.object({
 
 export const readingQuerySchema = z.object({
   date: z.iso.date('Please enter a valid date (YYYY-MM-DD).').optional(),
+  page: z.coerce.number().int().positive().default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
 export const readingIdSchema = z.coerce

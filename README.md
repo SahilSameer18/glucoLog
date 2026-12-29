@@ -136,7 +136,7 @@ The seed script is idempotent (safe to run multiple times) and creates sample re
 | `POST` | `/api/auth/login` | No | Log in (rate-limited) and set `httpOnly` cookie |
 | `POST` | `/api/auth/logout` | No | Clear auth cookie |
 | `GET` | `/api/auth/me` | Yes | Return current user |
-| `GET` | `/api/readings?date=YYYY-MM-DD` | Yes | List readings for the user (optional date filter) |
+| `GET` | `/api/readings?date=YYYY-MM-DD&page=1&limit=20` | Yes | List readings for the user (optional date filter and pagination) |
 | `POST` | `/api/readings` | Yes | Add a reading |
 | `PUT` | `/api/readings/:id` | Yes | Update a reading owned by the user |
 | `DELETE` | `/api/readings/:id` | Yes | Delete a reading owned by the user |
@@ -157,5 +157,5 @@ All errors are returned as `{ "message": "..." }`.
   - Daily readings use `orderBy: { slot: 'asc' }`, relying on PostgreSQL enum declaration order.
 - **What I'd improve with more time:**
   - Add API integration tests with `supertest` against `TEST_DATABASE_URL` and GitHub Actions CI.
-  - Add pagination on `GET /api/readings` and a Recharts monthly trend line chart on the Reports page.
+  - Add a Recharts monthly trend line chart on the Reports page.
   - Add frontend tests with React Testing Library for `ReadingForm`.
